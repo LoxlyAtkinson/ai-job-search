@@ -9,10 +9,11 @@ export interface CLIResult {
   exitCode: number
 }
 
-export async function runCLI(args: string[], preload = NO_NETWORK): Promise<CLIResult> {
-  const proc = Bun.spawn(["bun", "run", "--preload", preload, CLI_PATH, ...args], {
+export async function runCLI(args: string[], preload?: string, env?: Record<string, string>): Promise<CLIResult> {
+  const proc = Bun.spawn(["bun", "run", "--preload", preload ?? NO_NETWORK, CLI_PATH, ...args], {
     stdout: "pipe",
     stderr: "pipe",
+    env: env ? { ...process.env, ...env } : undefined,
   })
   const [stdout, stderr, exitCode] = await Promise.all([
     new Response(proc.stdout).text(),

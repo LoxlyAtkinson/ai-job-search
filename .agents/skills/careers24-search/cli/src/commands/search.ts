@@ -17,11 +17,17 @@ export async function runSearch(opts: SearchOpts): Promise<number> {
     let parsedCount = 0
     for (let page = opts.page; page < opts.page + 2 && jobs.length < opts.limit; page++) {
       if (page > opts.page) await sleep(PAGE_DELAY_MS)
-      const html = await fetchHtml(searchUrl(opts.query, opts.location, opts.jobage, page))
+      let html: string
+      try {
+        html = await fetchHtml(searchUrl(opts.query, opts.location, opts.jobage, page))
+      } catch (error) {
+        if (page > 1 && error instanceof PortalError && error.code === "NOT_FOUND") break
+        throw error
+      }
       const parsed = parseSearch(html)
       if (total === null) total = parsed.total
       parsedCount += parsed.jobs.length
-      const matched = selectJobs(html, parsed, opts.location, opts.jobage)
+      const matched = selectJobs(html, parsed, opts.location, opts.jobage, page)
       if (parsed.jobs.length === 0) break
       const before = jobs.length
       for (const job of matched) {

@@ -118,10 +118,13 @@ export function parseSearch(html: string): ParsedSearch {
   return { jobs, total }
 }
 
-export function selectJobs(html: string, parsed: ParsedSearch, location: string, jobage: number): JobResult[] {
+export function selectJobs(html: string, parsed: ParsedSearch, location: string, jobage: number, page = 1): JobResult[] {
   if (parsed.jobs.length === 0) {
     const blocked = blockReason(200, html)
     if (blocked) throw new PortalError(`Careers24 blocked the request (${blocked})`, "BLOCKED")
+    // A later page keeps NumFound from the search and has no cards once
+    // every hit already fitted on the pages before it.
+    if (page > 1) return []
     if (parsed.total === 0 || /<h1[^>]*>\s*0\s+/i.test(html)) return []
     if (parsed.total && parsed.total > 0) {
       throw new PortalError(`Careers24 reported ${parsed.total} jobs but the card parser found none`, "PARSE_FAILED")
