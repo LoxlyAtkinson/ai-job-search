@@ -18,8 +18,8 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash(bun --version), Bash(python t
 
 This skill searches job portals using the **installed portal-search CLIs** in
 `.agents/skills/` (plus WebSearch as a fallback), using queries from your profile.
-AI Job Search ships no portal CLIs: users copy the ones for their market from
-[community-portals](https://github.com/ai-job-search-dev/community-portals) (`/setup` prints the copy prompt) or build one with
+This fork ships South African portal CLIs under `.agents/skills/` (`indeed-za-search`, `linkedin-search`, `pnet-search`, `careers24-search`, `careerjunction-search`). Upstream AI Job Search ships none: other markets are copied from
+[community-portals](https://github.com/ai-job-search-dev/community-portals) (`/setup` prints the copy prompt) or built with
 `/add-portal`. With none installed, the whole run uses WebSearch.
 It deduplicates against previously seen jobs and the application tracker, and
 presents new matches with a quick fit assessment.

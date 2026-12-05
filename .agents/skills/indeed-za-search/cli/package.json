@@ -1,0 +1,17 @@
+{
+  "name": "indeed-za-cli",
+  "version": "1.0.0",
+  "description": "Indeed South Africa job search. Personal use, no user credentials.",
+  "type": "module",
+  "main": "src/cli.ts",
+  "scripts": {
+    "start": "bun run src/cli.ts",
+    "test": "bun test --timeout 30000",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/bun": "1.4.4"
+  }
+}

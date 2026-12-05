@@ -21,7 +21,12 @@
       "Bash(python tools/posting_guard.py:*)",
       "Bash(python3 tools/posting_guard.py:*)",
       "Bash(python tools/html_report.py:*)",
-      "Bash(python3 tools/html_report.py:*)"
+      "Bash(python3 tools/html_report.py:*)",
+      "Bash(bun run .agents/skills/indeed-za-search/cli/src/cli.ts:*)",
+      "Bash(bun run .agents/skills/linkedin-search/cli/src/cli.ts:*)",
+      "Bash(bun run .agents/skills/pnet-search/cli/src/cli.ts:*)",
+      "Bash(bun run .agents/skills/careers24-search/cli/src/cli.ts:*)",
+      "Bash(bun run .agents/skills/careerjunction-search/cli/src/cli.ts:*)"
     ],
     "ask": [
       "Edit(.claude/settings.json)",

@@ -112,6 +112,13 @@ ALLOWED_PERMISSIONS = {
     # the script refuses any --out that does not end in .html.
     "Bash(python tools/html_report.py:*)",
     "Bash(python3 tools/html_report.py:*)",
+    # South African portal CLIs in this fork. /scrape runs them through Bash.
+    # Each grant is one CLI file. See /add-portal Step 5.
+    "Bash(bun run .agents/skills/indeed-za-search/cli/src/cli.ts:*)",
+    "Bash(bun run .agents/skills/linkedin-search/cli/src/cli.ts:*)",
+    "Bash(bun run .agents/skills/pnet-search/cli/src/cli.ts:*)",
+    "Bash(bun run .agents/skills/careers24-search/cli/src/cli.ts:*)",
+    "Bash(bun run .agents/skills/careerjunction-search/cli/src/cli.ts:*)",
 }
 
 # Rules that must stay in .claude/settings.json permissions.ask. An ask rule
