@@ -4,7 +4,30 @@
 
 ## Installed portal CLIs (primary for `/scrape`)
 
-`/scrape` discovers every portal skill under `.agents/skills/*/SKILL.md` and runs its CLI first. None ship with AI Job Search: copy the ones for your market from [community-portals](https://github.com/ai-job-search-dev/community-portals) (e.g. `linkedin-search`, `freehire-search` under `portals/global/`), or build one with `/add-portal`. You do **not** need a matching `site:` line below for those CLIs to run.
+`/scrape` discovers every portal skill under `.agents/skills/*/SKILL.md` and runs its CLI first. This fork ships five South African portals: `indeed-za-search`, `linkedin-search`, `pnet-search`, `careers24-search`, and `careerjunction-search`. Their default place is the Western Cape (CareerJunction and Indeed) or a Western Cape path (PNet and Careers24); pass `--location` to override it. Upstream AI Job Search ships none: other markets still come from [community-portals](https://github.com/ai-job-search-dev/community-portals) or `/add-portal`. You do **not** need a matching `site:` line below for those CLIs to run.
+
+### Worked example: Western Cape laboratory job seeker
+
+This is an example of how to fill the placeholders below. It is not a person's profile. The template tokens stay in the query blocks so `/setup` and `/reset` still have something to replace.
+
+Plain terms a medical-laboratory search would use, one per line, with location left to each CLI's `--location` (Cape Town or Western Cape):
+
+```
+medical scientist
+laboratory
+microbiology
+```
+
+WebSearch fallback for the same example:
+
+```
+site:za.indeed.com "medical scientist" "Cape Town"
+site:za.indeed.com laboratory "Western Cape"
+site:www.pnet.co.za "medical scientist" "Cape Town"
+site:www.careers24.com microbiology "Cape Town"
+site:www.careerjunction.co.za laboratory "Western Cape"
+site:linkedin.com/jobs "medical scientist" "Cape Town"
+```
 
 The `site:` query templates in this file are the **WebSearch fallback** — for portals without a CLI, company career pages, or when a CLI fails.
 

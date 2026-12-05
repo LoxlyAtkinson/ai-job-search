@@ -1,0 +1,31 @@
+import { runSearch } from "./search.js"
+import { assertPopulated, writeError, type JobResult } from "../text.js"
+
+// "medical scientist" in Cape Town is often a real zero on this board.
+// The canary is a query that had dozens of cards when the parser was written.
+export const SELFTEST_QUERY = "laboratory"
+export const SELFTEST_LOCATION = "Cape Town"
+
+export async function runSelfTest(): Promise<number> {
+  const chunks: string[] = []
+  const original = process.stdout.write.bind(process.stdout)
+  process.stdout.write = ((chunk: string | Uint8Array) => {
+    chunks.push(typeof chunk === "string" ? chunk : new TextDecoder().decode(chunk))
+    return true
+  }) as typeof process.stdout.write
+  let code = 1
+  try {
+    code = await runSearch({ query: SELFTEST_QUERY, location: SELFTEST_LOCATION, jobage: 30, page: 1, limit: 5, format: "json" })
+  } finally { process.stdout.write = original }
+  if (code !== 0) return code
+  let parsed: { results?: JobResult[] }
+  try { parsed = JSON.parse(chunks.join("")) } catch { writeError("self-test could not read search JSON", "SELFTEST_FAILED"); return 1 }
+  if (!parsed.results?.length) {
+    writeError(`self-test query "${SELFTEST_QUERY}" in ${SELFTEST_LOCATION} returned no postings. It had results when this parser was registered, so this is breakage rather than an empty market.`, "SELFTEST_EMPTY")
+    return 1
+  }
+  const problem = assertPopulated(parsed.results, ["id", "title", "company", "location", "date", "url"])
+  if (problem) { writeError(problem, "SELFTEST_FIELDS"); return 1 }
+  process.stdout.write(JSON.stringify({ ok: true, portal: "careers24-search", query: SELFTEST_QUERY, location: SELFTEST_LOCATION, count: parsed.results.length, sample: parsed.results[0] }, null, 2) + "\n")
+  return 0
+}
